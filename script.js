@@ -58,6 +58,46 @@ Then combinate those things and then also eat them.`,
                 "src": "peanutnoodles_ysac.jpg"
             }
         ]
+    },
+    {
+        "title": "Krzysiarzowa Bagietka",
+        "ingredients": `Bagietka czosnkowa,
+plastry chorizo
+ser cheddar
+ser sriracha
+(wybrane ulubione sosy)`,
+        "instructions": `w rowki w bagiecie umieszczasz chorizo i ser
+i pakujesz do piekarnika az sie ser roztopi
+i potem polewasz sosem`,
+        "notes": `Przepis od - Krzysiarz`
+    },
+    {
+        "title": "Ciastka utrzymujące kształt",
+        "ingredients": `4 cups flour 480g, sifted
+▢ 1/3 cup corn starch 40g
+▢ 3/4 tsp salt 4g
+▢ 1 cup unsalted butter 227g
+▢ 1 cup sugar 200g
+▢ 2 eggs
+▢ 1 tsp vanilla extract 5mL`,
+        "instructions": `    Sift your the flour, corn starch and salt in a large bowl. Give it a whisk.
+    In your standing mixer fitted with a paddle attachment, cream the butter and sugar together.
+    Add the eggs while mixing. Scrape down sides of the bowl.
+    Add 1 tsp vanilla extract.
+    Pour in the flour mixture and mix until everything is well incorporated.
+    Put the dough in a plastic bag, flatten it together, then chill it in the refrigerator so it firms up.
+    Once the dough is chilled, place it on a rolling matt, sprinkle with flour and roll out with a rolling pin. Move the dough around so to prevent it from sticking.
+    Use a circular cookie cutter to cut out your cookies. Take away extra scraps to re-roll for more cookies.
+    Place them on a non-stick baking sheet and bake at 375F for 12 minutes.`,
+        "notes": `I often use 1/2 cup of corn start for this recipe as if gives you LAZER sharp edges but recently reduced it to a 1/3 cup. This gives a slightly softer cookie  while still retaining almost all of the shape during baking. If you want a really soft cookie just add a 1/4 cup and you cookie dough will still be pretty manageable. 
+        
+        Przepis od - Preppy Kitchen`,
+        "photos": [
+            {
+                "author": "Emer4ld",
+                "src": "sugarcookies_emer4ld.jpg"
+            }
+        ]
     }
 ];
 
@@ -86,8 +126,16 @@ function fillBook(page) {
         document.getElementById("notes_title").innerHTML = "";
         document.getElementById("notes").innerHTML = "";
     }
-    document.getElementById("photo").src = recipes[page].photos[0].src;
-    document.getElementById("img_author").innerHTML = "Zdjęcie od: " + recipes[page].photos[0].author
+    if (recipes[page].photos)
+    {
+        document.getElementById("photo_container").style.visibility = "visible";
+        document.getElementById("photo").src = recipes[page].photos[0].src;
+        document.getElementById("img_author").innerHTML = "Zdjęcie od: " + recipes[page].photos[0].author
+    }
+    else
+    {
+        document.getElementById("photo_container").style.visibility = "hidden";
+    }
 }
 
 function flipPageForward() {
