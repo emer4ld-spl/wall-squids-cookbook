@@ -1,1 +1,0 @@
-# wall-squids-cookbook
