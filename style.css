@@ -1,0 +1,73 @@
+@font-face {
+    font-family: splatoon_font;
+    src: url(Splatoon2.otf)
+}
+
+* {
+    font-family: splatoon_font;
+}
+
+#top {
+    display: flex;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: space-between;
+}
+
+.arrow {
+    max-height: 100px;
+}
+
+#title {
+    text-align: center;
+}
+
+#main_container {
+    background-image: url("book.png");
+    background-repeat: no-repeat;
+    background-size: 120% 130%;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+}
+
+
+#left_page {
+    text-align: left;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    flex-basis: 0;
+}
+
+#left_page_content {
+    margin-left: 15%;
+    margin-right: 5%;
+    margin-top: 3%;
+}
+
+#right_page {
+    justify-content: center;
+    flex-grow: 1;
+    flex-basis: 0;
+    align-content: center;
+    text-align: center;
+}
+
+#photo {
+    margin-left: auto;
+    margin-right: 15%;
+    max-height: 90%;
+    max-width: 80%;
+}
+
+footer {
+    text-align: center;
+}
+
