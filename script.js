@@ -211,6 +211,20 @@ function fillBook(page) {
         document.getElementById("photo_container").style.visibility = "visible";
         document.getElementById("photo").src = recipes[page].photos[0].src;
         document.getElementById("img_author").innerHTML = "Zdjęcie od: " + recipes[page].photos[0].author
+        if (recipes[page].photos.length==1)
+        {
+            for(let element of document.getElementsByClassName("img_flip_arrow"))
+            {
+                element.style.visibility = "hidden";
+            }
+        }
+        else
+        {
+            for(let element of document.getElementsByClassName("img_flip_arrow"))
+            {
+                element.style.visibility = "visible";
+            }
+        }
     }
     else
     {
