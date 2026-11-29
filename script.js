@@ -28,11 +28,19 @@ do podania: szczypiorek, czarny pieprz`,
         "photos": [
             {
                 "author": "Lisek",
-                "src": "tofu_lisek.jpg"
+                "src": "photos/tofu_lisek.jpg"
             },
             {
                 "author": "Emer4ld",
-                "src": "tofu_emer4ld.jpg"
+                "src": "photos/tofu_emer4ld.jpg"
+            },
+            {
+                "author": "Aika",
+                "src": "photos/tofu_aika.jpg"
+            },
+            {
+                "author": "Emer4ld",
+                "src": "photos/tofu_emer4ld_2.jpg"
             }
         ]
     },
@@ -55,7 +63,7 @@ Then combinate those things and then also eat them.`,
         "photos": [
             {
                 "author": "You Suck At Cooking",
-                "src": "peanutnoodles_ysac.jpg"
+                "src": "photos/peanutnoodles_ysac.jpg"
             }
         ]
     },
@@ -95,7 +103,79 @@ i potem polewasz sosem`,
         "photos": [
             {
                 "author": "Emer4ld",
-                "src": "sugarcookies_emer4ld.jpg"
+                "src": "photos/sugarcookies_emer4ld.jpg"
+            },
+            {
+                "author": "Emer4ld",
+                "src": "photos/sugarcookies_emer4ld_2.jpg"
+            }
+        ]
+    },
+    {
+        "title": `Chili`,
+        "ingredients": `(na nie mam pojęcia ile porcji, dużo)
+-olej
+-cebula - cała
+-papryka - cała
+-koncentrat pomidorowy - 1 łyżeczka
+-pomidory krojone - 800g / 2 puszki
+-fasola - 800g / 2 puszki
+-(opcjonalnie) czekolada - 1 lub 2 okienka
+-przyprawy (sól, pieprz, papryka, czosnek, kmin, cokolwiek innego chcesz tam dać)`,
+        "instructions": `-posmażyć na oleju cebulę i paprykę do pożądanego stopnia posmażenia
+-dodać koncentrat pomidorowy, posmażyć chwilę dłużej uważając żeby się nie przypaliło
+-dodać pomidory
+-gotować jakiś czas
+-dodać fasolę i (opcjonalnie) czekoladę
+-przyprawić (prawdopodobnie dość dużo będzie trzeba, próbować co chwilę czy dobre)`,
+        "notes": `-dla mnie pomidory są lepsze im dłużej są gotowane ale równocześnie nie chcę za długo gotować fasoli więc większość czasu gotowania spędzam między dodaniem tych dwóch
+-zwyklę dodaję coś słodkiego jak ketchup albo sos słodki chili albo nawet cukier po prostu
+-papryka może być albo ostra albo słodka`,
+        "photos": [
+            {
+                "author": "Emer4ld",
+                "src": "photos/chili_emer4ld.jpg"
+            }
+        ]
+    },
+    {
+        "title": "Battery Acid Spaghetti",
+        "ingredients": `-żelki paski kwaśne
+        -energetyk`,
+        "instructions": `-porwać paski żelków na cienkie nitki
+        -zalać energetykiem`,
+        "notes": "nie rób tego",
+        "photos": [
+            {
+                "author": "Emer4ld",
+                "src": "photos/batteryacidspaghetti_emer4ld.jpg"
+            },
+            {
+                "author": "Krzysiarz",
+                "src": "photos/batteryacidspaghetti_krzysiarz.jpg"
+            }
+        ]
+    },
+    {
+        "title": "Strapatsada",
+        "ingredients": `-olej
+-czosnek - 1 lub 2 ząbki
+-pomidor - 1 cały
+-jajka - 2
+-sól pieprz może jakieś inne przyprawy jeśli chcesz
+`,
+        "instructions": `-zetrzeć lub cienko pokroić czosnek oraz pomidor
+-ubić jajka, doprawić
+-na oleju podsmażyć chwilę czosnek
+-dodać pomidor
+-posmażyć do żądanego stopnia podsmażenia
+-dodać jajka, gotować do gotowości`,
+        "notes": `-zwykle jem na chlebie
+Przepis od - KWOOWK`,
+        "photos": [
+            {
+                "author": "KWOOWK",
+                "src": "photos/strapatsada_kwoowk.png"
             }
         ]
     }
