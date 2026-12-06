@@ -77,7 +77,13 @@ ser sriracha
         "instructions": `w rowki w bagiecie umieszczasz chorizo i ser
 i pakujesz do piekarnika az sie ser roztopi
 i potem polewasz sosem`,
-        "notes": `Przepis od - Krzysiarz`
+        "notes": `Przepis od - Krzysiarz`,
+        "photos": [
+            {
+                "author": "Emer4ld",
+                "src": "photos/krzysiarzowabagietka_emer4ld.jpg"
+            }
+        ]
     },
     {
         "title": "Ciastka utrzymujące kształt",
