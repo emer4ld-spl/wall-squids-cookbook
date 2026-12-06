@@ -10,6 +10,19 @@
 <div id="top">
     <input class="page_flip_arrow" type="image" src="arrow.png" style="transform: scale(-1, 1)" onclick="flipPageBack()"/>
     <h1 id="title">Wall Squids Cookbook</h1>
+    <select onchange="tagChange()" id="tag_selector" name="tag_selector">
+        <option value="all">Wszystkie</option>
+        <hr/><optgroup label="Rodzaj">
+            <option value="dinner">Kolacja</option>
+            <option value="breakfast">Śniadanie</option>
+            <option value="dessert">Deser</option>
+        </optgroup>
+        <hr/><optgroup label="Przepis od">
+            <option value="emer4ld">Emer4ld</option>
+            <option value="krzysiarz">Krzysiarz</option>
+            <option value="aika">Aika</option>
+        </optgroup>
+    </select>
     <input class="page_flip_arrow" type="image" src="arrow.png" onclick="flipPageForward()"/>
 </div>
 <div id="main_container">

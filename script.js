@@ -1,5 +1,6 @@
 var currentPage = 0;
 var currentPhoto = 0;
+var loadedRecipes;
 var recipes = [
     {
         "title": 'Tofu zmieniające życie',
@@ -42,7 +43,8 @@ do podania: szczypiorek, czarny pieprz`,
                 "author": "Emer4ld",
                 "src": "photos/tofu_emer4ld_2.jpg"
             }
-        ]
+        ],
+        "tags": ["aika", "dinner"]
     },
     {
         "title": `Peanut Noodles`,
@@ -65,14 +67,15 @@ Then combinate those things and then also eat them.`,
                 "author": "You Suck At Cooking",
                 "src": "photos/peanutnoodles_ysac.jpg"
             }
-        ]
+        ],
+        "tags": ["emer4ld", "dinner"]
     },
     {
         "title": "Krzysiarzowa Bagietka",
         "ingredients": `Bagietka czosnkowa,
 plastry chorizo
 ser cheddar
-ser sriracha
+sos sriracha
 (wybrane ulubione sosy)`,
         "instructions": `w rowki w bagiecie umieszczasz chorizo i ser
 i pakujesz do piekarnika az sie ser roztopi
@@ -83,7 +86,8 @@ i potem polewasz sosem`,
                 "author": "Emer4ld",
                 "src": "photos/krzysiarzowabagietka_emer4ld.jpg"
             }
-        ]
+        ],
+        "tags": ["krzysiarz", "dinner"]
     },
     {
         "title": "Ciastka utrzymujące kształt",
@@ -115,7 +119,8 @@ i potem polewasz sosem`,
                 "author": "Emer4ld",
                 "src": "photos/sugarcookies_emer4ld_2.jpg"
             }
-        ]
+        ],
+        "tags": ["emer4ld", "dessert"]
     },
     {
         "title": `Chili`,
@@ -142,7 +147,8 @@ i potem polewasz sosem`,
                 "author": "Emer4ld",
                 "src": "photos/chili_emer4ld.jpg"
             }
-        ]
+        ],
+        "tags": ["emer4ld", "dinner"]
     },
     {
         "title": "Battery Acid Spaghetti",
@@ -160,7 +166,8 @@ i potem polewasz sosem`,
                 "author": "Krzysiarz",
                 "src": "photos/batteryacidspaghetti_krzysiarz.jpg"
             }
-        ]
+        ],
+        "tags": ["emer4ld", "dessert"]
     },
     {
         "title": "Strapatsada",
@@ -183,41 +190,67 @@ Przepis od - KWOOWK`,
                 "author": "KWOOWK",
                 "src": "photos/strapatsada_kwoowk.png"
             }
-        ]
+        ],
+        "tags": ["emer4ld", "breakfast"]
     }
 ];
 
 function onLoad() {
+    document.getElementById("tag_selector").value = "all";
     recipes.forEach(recipe => {
         recipe.title = recipe.title.replace(/(?:\r\n|\r|\n)/g, "<br/>");
         recipe.ingredients = recipe.ingredients.replace(/(?:\r\n|\r|\n)/g, "<br/>");
         recipe.instructions = recipe.instructions.replace(/(?:\r\n|\r|\n)/g, "<br/>");
         recipe.notes = recipe.notes.replace(/(?:\r\n|\r|\n)/g, "<br/>");
     });
+    loadedRecipes = recipes;
+    fillBook(currentPage);
+}
+
+function tagChange() {
+    loadedRecipes = [];
+    recipes.forEach(recipe => {
+        loadedRecipes.push(recipe);
+    });
+    console.log(loadedRecipes);
+    console.log(recipes);
+    console.log(document.getElementById("tag_selector").value);
+    if(document.getElementById("tag_selector").value!="all")
+    {
+        var i=0;
+        while(i<loadedRecipes.length) {
+            if(!loadedRecipes[i].tags.includes(document.getElementById("tag_selector").value)) {
+                loadedRecipes.splice(i,1);
+            } else {
+                i++;
+            }
+        }
+    }
+    currentPage = 0;
     fillBook(currentPage);
 }
 
 function fillBook(page) {
     currentPhoto = 0;
-    document.getElementById("recipe_title").innerHTML = recipes[page].title;
-    document.getElementById("ingredients").innerHTML = recipes[page].ingredients;
-    document.getElementById("instructions").innerHTML = recipes[page].instructions;
-    if(recipes[page].notes != "")
+    document.getElementById("recipe_title").innerHTML = loadedRecipes[page].title;
+    document.getElementById("ingredients").innerHTML = loadedRecipes[page].ingredients;
+    document.getElementById("instructions").innerHTML = loadedRecipes[page].instructions;
+    if(loadedRecipes[page].notes != "")
     {
         document.getElementById("notes_title").innerHTML = "Notatki";
-        document.getElementById("notes").innerHTML = recipes[page].notes;
+        document.getElementById("notes").innerHTML = loadedRecipes[page].notes;
     }
     else
     {
         document.getElementById("notes_title").innerHTML = "";
         document.getElementById("notes").innerHTML = "";
     }
-    if (recipes[page].photos)
+    if (loadedRecipes[page].photos)
     {
         document.getElementById("photo_container").style.visibility = "visible";
-        document.getElementById("photo").src = recipes[page].photos[0].src;
-        document.getElementById("img_author").innerHTML = "Zdjęcie od: " + recipes[page].photos[0].author
-        if (recipes[page].photos.length==1)
+        document.getElementById("photo").src = loadedRecipes[page].photos[0].src;
+        document.getElementById("img_author").innerHTML = "Zdjęcie od: " + loadedRecipes[page].photos[0].author
+        if (loadedRecipes[page].photos.length==1)
         {
             for(let element of document.getElementsByClassName("img_flip_arrow"))
             {
@@ -240,26 +273,26 @@ function fillBook(page) {
 
 function flipPageForward() {
     currentPage++;
-    if(currentPage>=recipes.length) currentPage = 0;
+    if(currentPage>=loadedRecipes.length) currentPage = 0;
     fillBook(currentPage);
 }
 
 function flipPageBack() {
     currentPage--;
-    if(currentPage<0) currentPage = recipes.length-1;
+    if(currentPage<0) currentPage = loadedRecipes.length-1;
     fillBook(currentPage);
 }
 
 function scrollImgForward() {
     currentPhoto++;
-    if(currentPhoto>=recipes[currentPage].photos.length) currentPhoto = 0;
-    document.getElementById("photo").src = recipes[currentPage].photos[currentPhoto].src;
-    document.getElementById("img_author").innerHTML = "Zdjęcie od: " + recipes[currentPage].photos[currentPhoto].author
+    if(currentPhoto>=loadedRecipes[currentPage].photos.length) currentPhoto = 0;
+    document.getElementById("photo").src = loadedRecipes[currentPage].photos[currentPhoto].src;
+    document.getElementById("img_author").innerHTML = "Zdjęcie od: " + loadedRecipes[currentPage].photos[currentPhoto].author
 }
 
 function scrollImgBack() {
     currentPhoto--;
-    if(currentPhoto<0) currentPhoto = recipes[currentPage].photos.length-1;
-    document.getElementById("photo").src = recipes[currentPage].photos[currentPhoto].src;
-    document.getElementById("img_author").innerHTML = "Zdjęcie od: " + recipes[currentPage].photos[currentPhoto].author
+    if(currentPhoto<0) currentPhoto = loadedRecipes[currentPage].photos.length-1;
+    document.getElementById("photo").src = loadedRecipes[currentPage].photos[currentPhoto].src;
+    document.getElementById("img_author").innerHTML = "Zdjęcie od: " + loadedRecipes[currentPage].photos[currentPhoto].author
 }
